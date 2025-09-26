@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TukTuk AdRide — 80s Retro</title>
+<!-- <script src="script.js"></script> -->
+<script type="module" src="scrip.js"></script>
+
+
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Source+Code+Pro:wght@400;600;900&display=swap" rel="stylesheet">
+
+<!-- model-viewer for 3D -->
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+<!-- html2canvas for mockup download -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+
+ <link rel="stylesheet" href="style.css">
+</head>
+<body class="scan">
+<div class="horizon"></div>
+<!-- Pixel background elements -->
+<div class="pixel-moon"></div>
+<div class="pixel-cloud cloud1"></div>
+<div class="pixel-cloud cloud2"></div>
+<div class="pixel-cloud cloud3"></div>
+
+<!-- ===== STEP 1 ===== -->
+<section id="step1" class="step active">
+  <h1 class="retro-title">AdRide TukTuk</h1>
+  <div class="press-start">PRESS START</div>
+  <p class="retro-sub">Pick your <strong>top 3</strong> favourite categories so we can match TukTuk routes with your audience.</p>
+  <div class="choices" id="choices"></div>
+  <div>
+    <button class="btn" id="resetInterests">Reset</button>
+    <button class="btn primary hide" id="toStep2">Continue ▶</button>
+  </div>
+</section>
+
+<!-- ===== STEP 2 ===== -->
+<section id="step2" class="step">
+  <h1 class="retro-title">SELECT YOUR DISTRICT</h1>
+  <p class="retro-sub">Choose where you live in Bangkok to personalize route matches.</p>
+  <div class="districts" id="districts"></div>
+  <div>
+    <button class="btn" id="backTo1">◀ Back</button>
+    <button class="btn primary hide" id="toStep3">Next ▶</button>
+  </div>
+</section>
+
+<!-- ===== STEP 3 — AD TOPICS ===== -->
+<section id="step3" class="step">
+  <h1 class="retro-title">SELECT YOUR AD TYPE</h1>
+  <p class="retro-sub">Pick a category, then a specific item to promote on your TukTuk.</p>
+  <div class="adtypes" id="adTypes"></div>
+  <div style="margin-top:16px; max-width:1100px; width:100%;">
+    <div id="subTypeWrap" class="subtypes"></div>
+  </div>
+  <div>
+    <button class="btn" id="backTo2">◀ Back</button>
+    <button class="btn primary hide" id="toStep4">Go to Main ▶</button>
+  </div>
+</section>
+
+<!-- ===== STEP 4 — MAIN APP ===== -->
+<section id="app" class="step">
+  <header class="app">
+    <div class="wrap">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h2 style="margin:0">TukTuk AdRide</h2>
+        <div class="tag" style="color:#c7c7ff">Neon-bright TukTuk billboard ads across Bangkok</div>
+      </div>
+    </div>
+    <div class="pref-bar" id="prefBar"></div>
+  </header>
+
+  <main class="app">
+    <div class="grid">
+      <!-- A -->
+      <section id="divA" class="panel">
+        <h3>A · TukTuk 3D Preview + Templates</h3>
+        <small>Rotate, zoom, and inspect your TukTuk model. Upload your artwork below for 2D mockups.</small>
+
+        <!-- 3D TukTuk preview -->
+        <model-viewer id="tuktuk3D"
+          src="TukTuk.glb"
+          alt="3D TukTuk"
+          camera-controls
+          auto-rotate
+          shadow-intensity="0.9"
+          touch-action="pan-y"
+          ar
+        ></model-viewer>
+
+        <div class="tool-row">
+          <label for="fileInput" class="file-label">Upload Artwork</label>
+          <input id="fileInput" type="file" accept="image/*" />
+          <input type="file" id="uploadAds1" accept="image/*">
+          <input type="file" id="uploadAds2" accept="image/*">
+          <input type="file" id="uploadAds3" accept="image/*">
+          <button class="glow-btn" id="clearArt">Clear</button>
+        </div>
+
+        <div class="elevations">
+          <article class="elevation-card active" data-slot="side">
+            <div class="elevation-illus">Side Elevation</div>
+            <small>Large 80×50 cm</small>
+          </article>
+          <article class="elevation-card" data-slot="front">
+            <div class="elevation-illus">Front Elevation</div>
+            <small>100×20 cm</small>
+          </article>
+          <article class="elevation-card" data-slot="back">
+            <div class="elevation-illus">Back Elevation</div>
+            <small>50×20 cm</small>
+          </article>
+        </div>
+      </section>
+
+      <!-- B -->
+     <!-- B -->
+<section id="divB" class="panel">
+  <h3>B · Real-time Bangkok Map & Target Match</h3>
+  <small>Hover the map or pick an area.</small>
+  <div class="map-wrap">
+    <div class="map">
+      <!-- Replace SVG with Bangkok PNG map -->
+      <img src="Blank_Bangkok_Map.svg.png" alt="Bangkok Map"
+           style="width:100%;height:100%;object-fit:contain;">
+      <div class="map-tip" id="mapTip">Bangkok Map</div>
+    </div>
+    <div class="legend">
+      <span class="chip" style="border-color:#22f7a8">High match</span>
+      <span class="chip" style="border-color:#7a5cff">Medium</span>
+      <span class="chip" style="border-color:#ff2bd6">Emerging</span>
+    </div>
+    <div class="areas" id="areas"></div>
+  </div>
+</section>
+
+      <!-- C -->
+      <section id="divC" class="panel">
+        <h3>C · Advertisement Mock-up Preview</h3>
+        <small>See your creative on a TukTuk (2D overlay).</small>
+        <div class="mock">
+          <div class="tuktuk">
+            <div class="vehicle"></div>
+            <div class="ad-slot slot-side" id="slot-side"><img id="ad-side" class="ad-img" alt="Side ad"></div>
+            <div class="ad-slot slot-front" id="slot-front"><img id="ad-front" class="ad-img" alt="Front ad"></div>
+            <div class="ad-slot slot-back" id="slot-back"><img id="ad-back" class="ad-img" alt="Back ad"></div>
+          </div>
+          <div class="details">
+            <h4 style="margin:0 0 8px">Your Selection</h4>
+            <div id="selectionText" style="font-size:14px;color:var(--muted)">Area: — · Elevation: Side · Price: —</div>
+            <div class="tool-row" style="margin-top:12px">
+              <button class="glow-btn" id="rentBtn">Rent This TukTuk</button>
+              <button class="glow-btn" id="downloadBtn">Download Mockup</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</section>
+
+</body>
+</html>
